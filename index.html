@@ -860,6 +860,78 @@
         return exams;
       }
 
+      /* ---------- Paket bawaan: Statistika - Matematika Peminatan XII MIPA (30 soal PG, kunci terisi) ---------- */
+      var ID_PAKET_STATISTIKA = "ex-statistika-peminatan-bawaan";
+      var JUDUL_STATISTIKA = "STATISTIKA \u2014 MATEMATIKA PEMINATAN XII MIPA";
+      function isPaketStatistika(e){
+        return !!e && (e.id === ID_PAKET_STATISTIKA ||
+          (e.judul === JUDUL_STATISTIKA && e.mapel === "Matematika Peminatan" && Array.isArray(e.questions) && e.questions.length === 30));
+      }
+      // 30 soal Statistika (Matematika Peminatan XII MIPA) - fungsi mengembalikan salinan baru setiap dipanggil.
+      function soalStatistika(){
+        return [
+          {"id": "st-q01", "tipe": "pg", "teks": "Rata-rata dari data 4, 6, 8, 10, 12 adalah ...", "opsi": ["6", "8", "7", "9", "10"], "kunci": 1},
+          {"id": "st-q02", "tipe": "pg", "teks": "Median dari data 3, 5, 7, 9, 11, 13, 15 adalah ...", "opsi": ["7", "8", "11", "9", "13"], "kunci": 3},
+          {"id": "st-q03", "tipe": "pg", "teks": "Modus dari data 2, 3, 3, 4, 5, 5, 5, 6 adalah ...", "opsi": ["2", "3", "5", "4", "6"], "kunci": 2},
+          {"id": "st-q04", "tipe": "pg", "teks": "Nilai 5 muncul 2 kali, nilai 6 muncul 3 kali, nilai 7 muncul 4 kali, dan nilai 8 muncul 1 kali. Rata-rata data tersebut adalah ...", "opsi": ["6,4", "6,0", "6,2", "6,6", "6,8"], "kunci": 0},
+          {"id": "st-q05", "tipe": "pg", "teks": "Median dari data 4, 6, 8, 10, 12, 14 adalah ...", "opsi": ["8", "10", "11", "12", "9"], "kunci": 4},
+          {"id": "st-q06", "tipe": "pg", "teks": "Rata-rata nilai 8 siswa adalah 70. Setelah seorang siswa dengan nilai 88 bergabung, rata-rata nilai menjadi ...", "opsi": ["70", "71", "72", "73", "74"], "kunci": 2},
+          {"id": "st-q07", "tipe": "pg", "teks": "Kelas A berisi 20 siswa dengan rata-rata nilai 75, sedangkan kelas B berisi 30 siswa dengan rata-rata nilai 80. Rata-rata gabungan kedua kelas tersebut adalah ...", "opsi": ["76", "78", "77", "79", "80"], "kunci": 1},
+          {"id": "st-q08", "tipe": "pg", "teks": "Kuartil pertama dari data 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22 adalah ...", "opsi": ["4", "8", "10", "6", "12"], "kunci": 3},
+          {"id": "st-q09", "tipe": "pg", "teks": "Kuartil ketiga dari data 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22 adalah ...", "opsi": ["18", "14", "16", "20", "22"], "kunci": 0},
+          {"id": "st-q10", "tipe": "pg", "teks": "Median dari data kelompok berikut adalah ... Kelas 41-45 frekuensi 3, 46-50 frekuensi 7, 51-55 frekuensi 10, 56-60 frekuensi 5, 61-65 frekuensi 5.", "opsi": ["51", "52", "53", "54", "55"], "kunci": 2},
+          {"id": "st-q11", "tipe": "pg", "teks": "Modus dari data kelompok berikut adalah ... Kelas 30-34 frekuensi 4, 35-39 frekuensi 8, 40-44 frekuensi 12, 45-49 frekuensi 6, 50-54 frekuensi 2.", "opsi": ["40,5", "41", "42", "42,5", "41,5"], "kunci": 4},
+          {"id": "st-q12", "tipe": "pg", "teks": "Rata-rata dari data kelompok berikut adalah ... Kelas 30-34 frekuensi 2, 35-39 frekuensi 6, 40-44 frekuensi 10, 45-49 frekuensi 6, 50-54 frekuensi 2.", "opsi": ["40", "42", "41", "43", "44"], "kunci": 1},
+          {"id": "st-q13", "tipe": "pg", "teks": "Kuartil pertama dari data kelompok berikut adalah ... Kelas 10-19 frekuensi 5, 20-29 frekuensi 10, 30-39 frekuensi 15, 40-49 frekuensi 10.", "opsi": ["22,5", "23,5", "25,5", "24,5", "26,5"], "kunci": 3},
+          {"id": "st-q14", "tipe": "pg", "teks": "Kuartil ketiga dari data kelompok berikut adalah ... Kelas 10-19 frekuensi 5, 20-29 frekuensi 10, 30-39 frekuensi 15, 40-49 frekuensi 10.", "opsi": ["37,5", "38,5", "39,5", "40,5", "41,5"], "kunci": 2},
+          {"id": "st-q15", "tipe": "pg", "teks": "Simpangan rata-rata dari data 2, 4, 6, 8, 10 adalah ...", "opsi": ["2,4", "2,0", "2,2", "2,6", "2,8"], "kunci": 0},
+          {"id": "st-q16", "tipe": "pg", "teks": "Varians dari data 2, 4, 6, 8, 10 adalah ...", "opsi": ["4", "6", "10", "12", "8"], "kunci": 4},
+          {"id": "st-q17", "tipe": "pg", "teks": "Simpangan baku dari data 2, 4, 6, 8, 10 adalah ...", "opsi": ["2", "√2", "2√2", "2√3", "4"], "kunci": 2},
+          {"id": "st-q18", "tipe": "pg", "teks": "Jangkauan dari data 12, 15, 18, 21, 24, 27 adalah ...", "opsi": ["12", "15", "13", "14", "16"], "kunci": 1},
+          {"id": "st-q19", "tipe": "pg", "teks": "Jangkauan antarkuartil dari data 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22 adalah ...", "opsi": ["10", "11", "13", "12", "14"], "kunci": 3},
+          {"id": "st-q20", "tipe": "pg", "teks": "Grafik yang menunjukkan frekuensi kumulatif suatu data disebut ...", "opsi": ["ogive", "histogram", "poligon frekuensi", "diagram batang", "diagram lingkaran"], "kunci": 0},
+          {"id": "st-q21", "tipe": "pg", "teks": "Desil membagi sekumpulan data yang telah diurutkan menjadi ... bagian yang sama banyak.", "opsi": ["4", "5", "10", "20", "100"], "kunci": 2},
+          {"id": "st-q22", "tipe": "pg", "teks": "Diketahui data 5, 7, 9, x, 12 mempunyai rata-rata 9. Nilai x adalah ...", "opsi": ["10", "11", "13", "14", "12"], "kunci": 4},
+          {"id": "st-q23", "tipe": "pg", "teks": "Rata-rata suatu data adalah 12. Jika setiap datum ditambah 5, rata-rata data yang baru adalah ...", "opsi": ["12", "17", "15", "22", "60"], "kunci": 1},
+          {"id": "st-q24", "tipe": "pg", "teks": "Rata-rata suatu data adalah 8. Jika setiap datum dikali 3, rata-rata data yang baru adalah ...", "opsi": ["11", "16", "21", "24", "27"], "kunci": 3},
+          {"id": "st-q25", "tipe": "pg", "teks": "Modus dari data 4, 5, 6, 6, 7, 8, 8, 8, 9 adalah ...", "opsi": ["6", "7", "8", "9", "5"], "kunci": 2},
+          {"id": "st-q26", "tipe": "pg", "teks": "Simpangan baku dari data 2, 4, 4, 4, 5, 5, 7, 9 adalah ...", "opsi": ["2", "1", "3", "4", "5"], "kunci": 0},
+          {"id": "st-q27", "tipe": "pg", "teks": "Varians dari data 2, 4, 4, 4, 5, 5, 7, 9 adalah ...", "opsi": ["2", "3", "5", "6", "4"], "kunci": 4},
+          {"id": "st-q28", "tipe": "pg", "teks": "Rata-rata dari nilai 10 dengan frekuensi 1, 20 dengan frekuensi 2, 30 dengan frekuensi 3, dan 40 dengan frekuensi 4 adalah ...", "opsi": ["25", "28", "30", "32", "35"], "kunci": 2},
+          {"id": "st-q29", "tipe": "pg", "teks": "Median dari data 7, 3, 9, 5, 11, 13, 1 adalah ...", "opsi": ["5", "7", "9", "11", "3"], "kunci": 1},
+          {"id": "st-q30", "tipe": "pg", "teks": "Persentil ke-50 dari suatu data sama dengan ...", "opsi": ["modus", "mean", "kuartil pertama", "median", "jangkauan"], "kunci": 3}
+        ];
+      }
+      function paketStatistika(){
+        return normalExam({
+          id: ID_PAKET_STATISTIKA,
+          judul: JUDUL_STATISTIKA,
+          mapel: "Matematika Peminatan",
+          kelas: "XII MIPA",
+          durasi: 90,
+          durasi90: true,
+          wa: "",
+          endpoint: SPREADSHEET_ENDPOINT,
+          petunjuk: "",
+          contoh: false,
+          questions: soalStatistika()
+        });
+      }
+      function terapkanPaketStatistika(e){
+        if(isPaketStatistika(e)){
+          e.judul = JUDUL_STATISTIKA;
+          if(!e.kelas) e.kelas = "XII MIPA";
+        }
+      }
+      function pastikanAdaPaketStatistika(exams){
+        var ada = false;
+        exams.forEach(function(e){
+          if(isPaketStatistika(e)){ ada = true; terapkanPaketStatistika(e); }
+        });
+        if(!ada) exams.push(paketStatistika());
+        return exams;
+      }
+
       /* ---------- Paket bawaan: UJI COBA Barisan dan Deret (10 soal PG, angka & soal beda dari PAT) ---------- */
       var ID_PAKET_UJI_COBA = "ex-uji-coba-bawaan";
       var JUDUL_UJI_COBA = "UJI COBA — Barisan dan Deret (Latihan)";
@@ -1120,7 +1192,7 @@
       // Semua paket bawaan digabungkan ke paket tersimpan di perangkat guru —
       // paket lama tidak tertimpa, paket bawaan yang belum ada ditambahkan.
       function pastikanPaketBawaan(exams){
-        return pastikanAdaPaketKelas11(pastikanAdaPaketUjiCoba(pastikanAdaPaketBarisanDeret(exams)));
+        return pastikanAdaPaketStatistika(pastikanAdaPaketKelas11(pastikanAdaPaketUjiCoba(pastikanAdaPaketBarisanDeret(exams))));
       }
 
       function muatStore(){
@@ -1228,8 +1300,9 @@
          Penanda paket di tautan membatasi layar masuk siswa ke SATU paket PAT saja:
            …#paket=12  (atau ?paket=12)  → hanya PAT MATEMATIKA WAJIB SEMESTER 1 (Kelas 12)
            …#paket=11  (atau ?paket=11)  → hanya PAT MATEMATIKA WAJIB KELAS 11
+           …#paket=stat  (atau ?paket=stat)  → hanya STATISTIKA — MATEMATIKA PEMINATAN XII MIPA
          Tanpa penanda, paketLangsung tetap null dan perilaku seperti biasa:
-         pemilih paket menampilkan semua paket yang tampil (PAT Kelas 11 dan PAT Kelas 12;
+         pemilih paket menampilkan semua paket yang tampil (PAT Kelas 11, PAT Kelas 12, dan Statistika Peminatan;
          paket UJI COBA sudah disembunyikan dari siswa).
 
          PENTING — halaman terbit berjalan di dalam iframe shell Muse: alamat yang
@@ -1245,13 +1318,14 @@
               terbawa saat iframe pertama kali dimuat (memuat ?paket=…);
            3. window.parent.location — hanya terbaca bila shell sesama origin.
          Urutan di atas menentukan prioritas: alamat halaman ini didahulukan. */
-      var paketLangsung = null; // "11" | "12" | null
+      var paketLangsung = null; // "11" | "12" | "stat" | null
       function normalPaketLangsung(raw){
         if(raw == null) return null;
         var v = "";
         try{ v = decodeURIComponent(String(raw)); }catch(e){ v = String(raw); }
         v = v.toLowerCase().replace(/[^a-z0-9]/g, "");
         if(!v) return null;
+        if(v.indexOf("stat") !== -1) return "stat";
         if(v.indexOf("12") !== -1) return "12";
         if(v.indexOf("11") !== -1) return "11";
         return null;
@@ -1285,6 +1359,7 @@
       function cocokPaketLangsung(e){
         if(paketLangsung === "12") return isPaketBarisanDeret(e);
         if(paketLangsung === "11") return isPaketKelas11(e);
+        if(paketLangsung === "stat") return isPaketStatistika(e);
         return false;
       }
       // kompat: nama lama dipakai di beberapa tempat sebagai penanda sumber tempel
@@ -1293,6 +1368,7 @@
         var semua = (examSiswaList && examSiswaList.length) ? examSiswaList : store.exams;
         semua.forEach(terapkanJudulPAT);
         semua.forEach(terapkanPaketKelas11);
+        semua.forEach(terapkanPaketStatistika);
         semua.forEach(terapkanSembunyikanUjiCoba);
         // Paket contoh bawaan, paket berlabel lama, dan paket yang disembunyikan guru
         // (termasuk paket UJI COBA) tidak ditampilkan di menu Pilih Ujian siswa.
@@ -1322,6 +1398,7 @@
         } else return false;
         examSiswaList.forEach(terapkanJudulPAT);
         examSiswaList.forEach(terapkanPaketKelas11);
+        examSiswaList.forEach(terapkanPaketStatistika);
         examSiswaList.forEach(terapkanSembunyikanUjiCoba);
         var tampilSiswa = daftarExamSiswa();
         var pertama = tampilSiswa[0] || examSiswaList[0];
@@ -1520,6 +1597,14 @@
         } else if(inKelas.value.trim() === autoPrev){
           inKelas.value = "";
           inKelas.setAttribute("data-auto", "");
+        }
+        // Paket Statistika Peminatan: kelas hanya XII MIPA - kunci kolom kelas supaya siswa tidak bisa mengubahnya.
+        if(isPaketStatistika(ex)){
+          inKelas.value = "XII MIPA";
+          inKelas.setAttribute("data-auto", "XII MIPA");
+          inKelas.readOnly = true;
+        } else {
+          inKelas.readOnly = false;
         }
       }
       $("in-pilih-ujian").addEventListener("change", function(){
