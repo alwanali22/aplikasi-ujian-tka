@@ -249,6 +249,9 @@
       /* ---------- gambar soal & pilihan ---------- */
       .opt .txt-wrap{ flex:1; min-width:0; }
       .q-img{ display:block; max-width:100%; height:auto; margin:14px auto 0; border:1px solid var(--line); border-radius:10px; background:#fff; }
+      .tabel-soal{ border-collapse:collapse; margin:14px auto 0; background:#fff; }
+      .tabel-soal th, .tabel-soal td{ border:1px solid var(--line); padding:8px 18px; text-align:center; font-size:15px; }
+      .tabel-soal th{ background:var(--surface-2); font-weight:700; }
       .opt-img{ display:block; max-width:100%; max-height:220px; width:auto; margin-top:8px; border-radius:8px; border:1px solid var(--line); background:#fff; }
       .img-preview{ display:block; max-width:100%; max-height:260px; width:auto; border:1px solid var(--line); border-radius:10px; background:#fff; margin-bottom:10px; }
       .opt-img-zone{ flex-basis:100%; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
@@ -879,11 +882,11 @@
           {"id": "st-q07", "tipe": "pg", "teks": "Kelas A berisi 20 siswa dengan rata-rata nilai 75, sedangkan kelas B berisi 30 siswa dengan rata-rata nilai 80. Rata-rata gabungan kedua kelas tersebut adalah ...", "opsi": ["76", "78", "77", "79", "80"], "kunci": 1},
           {"id": "st-q08", "tipe": "pg", "teks": "Kuartil pertama dari data 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22 adalah ...", "opsi": ["4", "8", "10", "6", "12"], "kunci": 3},
           {"id": "st-q09", "tipe": "pg", "teks": "Kuartil ketiga dari data 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22 adalah ...", "opsi": ["18", "14", "16", "20", "22"], "kunci": 0},
-          {"id": "st-q10", "tipe": "pg", "teks": "Median dari data kelompok berikut adalah ... Kelas 41-45 frekuensi 3, 46-50 frekuensi 7, 51-55 frekuensi 10, 56-60 frekuensi 5, 61-65 frekuensi 5.", "opsi": ["51", "52", "53", "54", "55"], "kunci": 2},
-          {"id": "st-q11", "tipe": "pg", "teks": "Modus dari data kelompok berikut adalah ... Kelas 30-34 frekuensi 4, 35-39 frekuensi 8, 40-44 frekuensi 12, 45-49 frekuensi 6, 50-54 frekuensi 2.", "opsi": ["40,5", "41", "42", "42,5", "41,5"], "kunci": 4},
-          {"id": "st-q12", "tipe": "pg", "teks": "Rata-rata dari data kelompok berikut adalah ... Kelas 30-34 frekuensi 2, 35-39 frekuensi 6, 40-44 frekuensi 10, 45-49 frekuensi 6, 50-54 frekuensi 2.", "opsi": ["40", "42", "41", "43", "44"], "kunci": 1},
-          {"id": "st-q13", "tipe": "pg", "teks": "Kuartil pertama dari data kelompok berikut adalah ... Kelas 10-19 frekuensi 5, 20-29 frekuensi 10, 30-39 frekuensi 15, 40-49 frekuensi 10.", "opsi": ["22,5", "23,5", "25,5", "24,5", "26,5"], "kunci": 3},
-          {"id": "st-q14", "tipe": "pg", "teks": "Kuartil ketiga dari data kelompok berikut adalah ... Kelas 10-19 frekuensi 5, 20-29 frekuensi 10, 30-39 frekuensi 15, 40-49 frekuensi 10.", "opsi": ["37,5", "38,5", "39,5", "40,5", "41,5"], "kunci": 2},
+          {"id": "st-q10", "tipe": "pg", "teks": "Median dari data kelompok berikut adalah ...", "opsi": ["51", "52", "53", "54", "55"], "kunci": 2, "tabel": [["Kelas", "Frekuensi"], ["41-45", "3"], ["46-50", "7"], ["51-55", "10"], ["56-60", "5"], ["61-65", "5"]]},
+          {"id": "st-q11", "tipe": "pg", "teks": "Modus dari data kelompok berikut adalah ...", "opsi": ["40,5", "41", "42", "42,5", "41,5"], "kunci": 4, "tabel": [["Kelas", "Frekuensi"], ["30-34", "4"], ["35-39", "8"], ["40-44", "12"], ["45-49", "6"], ["50-54", "2"]]},
+          {"id": "st-q12", "tipe": "pg", "teks": "Rata-rata dari data kelompok berikut adalah ...", "opsi": ["40", "42", "41", "43", "44"], "kunci": 1, "tabel": [["Kelas", "Frekuensi"], ["30-34", "2"], ["35-39", "6"], ["40-44", "10"], ["45-49", "6"], ["50-54", "2"]]},
+          {"id": "st-q13", "tipe": "pg", "teks": "Kuartil pertama dari data kelompok berikut adalah ...", "opsi": ["22,5", "23,5", "25,5", "24,5", "26,5"], "kunci": 3, "tabel": [["Kelas", "Frekuensi"], ["10-19", "5"], ["20-29", "10"], ["30-39", "15"], ["40-49", "10"]]},
+          {"id": "st-q14", "tipe": "pg", "teks": "Kuartil ketiga dari data kelompok berikut adalah ...", "opsi": ["37,5", "38,5", "39,5", "40,5", "41,5"], "kunci": 2, "tabel": [["Kelas", "Frekuensi"], ["10-19", "5"], ["20-29", "10"], ["30-39", "15"], ["40-49", "10"]]},
           {"id": "st-q15", "tipe": "pg", "teks": "Simpangan rata-rata dari data 2, 4, 6, 8, 10 adalah ...", "opsi": ["2,4", "2,0", "2,2", "2,6", "2,8"], "kunci": 0},
           {"id": "st-q16", "tipe": "pg", "teks": "Varians dari data 2, 4, 6, 8, 10 adalah ...", "opsi": ["4", "6", "10", "12", "8"], "kunci": 4},
           {"id": "st-q17", "tipe": "pg", "teks": "Simpangan baku dari data 2, 4, 6, 8, 10 adalah ...", "opsi": ["2", "√2", "2√2", "2√3", "4"], "kunci": 2},
@@ -1517,6 +1520,18 @@
         if(q.tipe === "isian") return String(q.kunciTeks || "");
         return "(dinilai manual)";
       }
+      function htmlTabelSoal(q){
+        if(!Array.isArray(q.tabel) || !q.tabel.length) return "";
+        var h = "<table class='tabel-soal' style='margin:8px auto;'>";
+        q.tabel.forEach(function(baris, ri){
+          h += "<tr>";
+          baris.forEach(function(sel){
+            h += ri === 0 ? "<th>" + esc(sel) + "</th>" : "<td>" + esc(sel) + "</td>";
+          });
+          h += "</tr>";
+        });
+        return h + "</table>";
+      }
       function imgHtmlSoal(q, ans){
         var h = "";
         if(q.gambar) h += "<img class='q-img' style='margin:8px auto;' alt='Gambar soal' src='" + esc(q.gambar) + "' />";
@@ -1804,6 +1819,23 @@
           gbrEl.src = q.gambar;
           gbrEl.alt = "Gambar soal " + (sesi.idx+1);
           $("ex-teks").after(gbrEl);
+        }
+        var tblLama = document.getElementById("ex-tabel");
+        if(tblLama) tblLama.remove();
+        if(Array.isArray(q.tabel) && q.tabel.length){
+          var tblEl = document.createElement("table");
+          tblEl.id = "ex-tabel";
+          tblEl.className = "tabel-soal";
+          q.tabel.forEach(function(baris, ri){
+            var tr = document.createElement("tr");
+            baris.forEach(function(sel){
+              var c = document.createElement(ri === 0 ? "th" : "td");
+              c.textContent = sel;
+              tr.appendChild(c);
+            });
+            tblEl.appendChild(tr);
+          });
+          $("ex-teks").after(tblEl);
         }
         $("ex-progress-txt").textContent = "Soal " + (sesi.idx+1) + " dari " + total;
         var terjawab = ex.questions.filter(function(x){ return sudahDijawab(x, sesi.answers[x.id]); }).length;
@@ -2603,6 +2635,7 @@
           div.innerHTML =
             "<div class='st " + cls + "'>" + st + " • Soal " + r.no + " (" + esc(TIPE_LABEL[r.q.tipe] || r.q.tipe) + ")</div>" +
             "<div style='font-weight:600; margin:4px 0; white-space:pre-wrap;'>" + esc(r.q.teks || "(Soal gambar)") + "</div>" +
+            htmlTabelSoal(r.q) +
             imgHtmlSoal(r.q, r.ans) +
             "<div class='small'>Jawabanmu: <b>" + esc(teksJawaban(r.q, r.ans)) + "</b></div>" +
             (r.hasil === false ? "<div class='small'>Kunci: <b>" + esc(teksKunci(r.q)) + "</b></div>" : "");
@@ -3094,6 +3127,7 @@
         var teks = $("ed-teks").value.trim();
         if(!teks && !edGambar){ gagal("Teks soal masih kosong — isi teksnya, atau tambahkan gambar soal untuk soal bergambar saja."); return; }
         var q = { id: (editIdx >= 0 ? bank.questions[editIdx].id : uid()), tipe: tipe, teks: teks };
+        if(editIdx >= 0 && bank.questions[editIdx] && bank.questions[editIdx].tabel) q.tabel = bank.questions[editIdx].tabel;
         if(edGambar) q.gambar = edGambar;
         if(tipe === "pg" || tipe === "pgk"){
           var rows = $("ed-opsi-list").children;
