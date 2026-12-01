@@ -1009,7 +1009,7 @@
 
       /* ---------- Paket bawaan: Persamaan Trigonometri Peminatan XI (25 soal PG, soal sebagai GAMBAR) ---------- */
       var ID_PAKET_TRIGONOMETRI_XI = "ex-trigonometri-peminatan-bawaan";
-      var JUDUL_TRIGONOMETRI_XI = "PERSAMAAN TRIGONOMETRI \u2014 MATEMATIKA PEMINATAN XI";
+      var JUDUL_TRIGONOMETRI_XI = "PERSAMAAN TRIGONOMETRI \u2014 MATEMATIKA PEMINATAN XI MIPA";
       // Gambar screenshot 25 soal trigonometri (stem + pilihan A-E di dalam gambar, 900px, JPEG data URL).
       // Soal tampil sebagai GAMBAR SAJA - teks soal dikosongkan; pilihan tetap diklik lewat tombol jawaban
       // (teks pilihan himpunan penyelesaian) supaya rincian di Spreadsheet tetap terbaca.
@@ -1120,7 +1120,7 @@
           id: ID_PAKET_TRIGONOMETRI_XI,
           judul: JUDUL_TRIGONOMETRI_XI,
           mapel: "Matematika Peminatan",
-          kelas: "XI",
+          kelas: "XI MIPA",
           durasi: 90,
           durasi90: true,
           wa: "",
@@ -1133,7 +1133,7 @@
       function terapkanPaketTrigonometriXI(e){
         if(isPaketTrigonometriXI(e)){
           e.judul = JUDUL_TRIGONOMETRI_XI;
-          if(!e.kelas) e.kelas = "XI";
+          if(!e.kelas) e.kelas = "XI MIPA";
           terapkanGambarTrigonometriXI(e);
         }
       }
@@ -1516,7 +1516,7 @@
            …#paket=11  (atau ?paket=11)  → hanya PAT MATEMATIKA WAJIB KELAS 11
            …#paket=stat  (atau ?paket=stat)  → hanya STATISTIKA — MATEMATIKA PEMINATAN XII MIPA
            …#paket=latihan  (atau ?paket=latihan)  → hanya LATIHAN KISI-KISI — STATISTIKA
-           …#paket=trigo  (atau ?paket=trigo)  → hanya PERSAMAAN TRIGONOMETRI — MATEMATIKA PEMINATAN XI
+           …#paket=trigo  (atau ?paket=trigo)  → hanya PERSAMAAN TRIGONOMETRI — MATEMATIKA PEMINATAN XI MIPA
          Tanpa penanda, paketLangsung tetap null dan perilaku seperti biasa:
          pemilih paket menampilkan semua paket yang tampil (PAT Kelas 11, PAT Kelas 12, dan Statistika Peminatan;
          paket UJI COBA sudah disembunyikan dari siswa).
@@ -1835,7 +1835,7 @@
           inKelas.setAttribute("data-auto", "");
         }
         // Paket Statistika Peminatan & Latihan Kisi-Kisi: kelas hanya XII MIPA - kunci kolom kelas supaya siswa tidak bisa mengubahnya.
-        // Paket Trigonometri Peminatan: kelas hanya XI - kunci kolom kelas supaya siswa tidak bisa mengubahnya.
+        // Paket Trigonometri Peminatan: kelas hanya XI MIPA - kunci kolom kelas supaya siswa tidak bisa mengubahnya.
         if(isPaketStatistika(ex) || isPaketLatihanKisiKisi(ex) || isPaketTrigonometriXI(ex)){
           inKelas.value = ex.kelas || "XII MIPA";
           inKelas.setAttribute("data-auto", ex.kelas || "XII MIPA");
