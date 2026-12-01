@@ -361,6 +361,7 @@
             <p class="tiny" style="margin:10px 0 14px;">Kalau gurumu membagikan kode, tempel di sini supaya soal yang kamu kerjakan persis soal dari gurumu. Tanpa kode, aplikasi memakai soal yang tersimpan di perangkat ini.</p>
           </div>
           <button class="btn block" id="btn-mulai" type="button" style="font-size:17px;">Mulai Ujian</button>
+          <p class="msg warn" id="login-catatan-pindah" style="margin-top:14px; text-align:left;" hidden><b>Penting:</b> kalau HP kamu error saat sedang mengerjakan dan kamu mau pindah ke HP lain, <b>lapor dulu ke guru lewat WhatsApp</b> sebelum pindah. Jangan pindah sendiri tanpa lapor.</p>
           <p class="small" style="margin:12px 0 0; text-align:center;">Satu tautan untuk seluruh kelas — setiap siswa mengerjakan di HP masing-masing dan hasilnya tersimpan otomatis ke Spreadsheet rekap guru.</p>
         </div>
 
@@ -603,6 +604,7 @@
             <div><b>Waktu pengumpulan pertama:</b> <span id="tk-waktu">—</span></div>
           </div>
           <p class="small" style="margin:14px 0 0;">Bila kamu merasa belum pernah mengerjakan ujian ini atau ada kendala lain, sampaikan ke guru pengawas.</p>
+          <p class="small" style="margin:8px 0 0;">Kalau HP kamu error saat sedang mengerjakan, sampaikan ke guru lewat WhatsApp sebelum mencoba dari HP lain.</p>
           <button class="btn plain block" id="btn-tolak-kembali" type="button" style="margin-top:16px;">Kembali ke Layar Masuk</button>
         </div>
       </section>
@@ -1812,6 +1814,7 @@
           $("stat-soal").textContent = "— soal";
           $("stat-durasi").textContent = "— menit";
           $("hero-sub").textContent = "Pilih dulu ujian yang akan kamu kerjakan pada menu Pilih Ujian di bawah, lalu isi nama dan kelasmu.";
+          $("login-catatan-pindah").hidden = true;
           return;
         }
         $("hero-title").textContent = ex.judul || "Ujian";
@@ -1847,6 +1850,8 @@
         } else {
           inKelas.readOnly = false;
         }
+        // Catatan pindah HP: hanya untuk paket ujian yang terkunci nama.
+        $("login-catatan-pindah").hidden = !isPaketTerkunciNama(ex);
       }
       $("in-pilih-ujian").addEventListener("change", function(){
         examSiswaDipilihId = $("in-pilih-ujian").value;
