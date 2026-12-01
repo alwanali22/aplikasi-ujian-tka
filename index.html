@@ -594,7 +594,7 @@
         <div class="card" style="text-align:center;">
           <div class="badge" style="background:var(--red-soft); color:var(--red);">Ujian Satu Kali Pengerjaan</div>
           <h2 class="display" style="font-size:28px; margin-top:14px;">Kamu sudah mengerjakan ujian ini</h2>
-          <p class="lede" style="font-size:15px;">Ujian ini hanya boleh dikerjakan <b>satu kali</b>. Hasil pertamamu sudah terkumpul dan tersimpan ke Spreadsheet guru, jadi kamu tidak bisa mengerjakannya lagi dari perangkat ini.</p>
+          <p class="lede" style="font-size:15px;">Ujian ini hanya boleh dikerjakan <b>satu kali</b>. Hasil pertamamu sudah terkumpul dan tersimpan ke Spreadsheet guru, jadi kamu tidak bisa mengerjakannya lagi — dari HP mana pun.</p>
           <hr class="divider" />
           <div style="text-align:left;" class="small">
             <div><b>Nama:</b> <span id="tk-nama">—</span></div>
@@ -1457,6 +1457,10 @@
          bukan saat pengiriman gagal. Paket lain (mis. UJI COBA) tidak pernah dikunci. */
       var LS_KUNCI_KEY = "aplikasi-ujian-tka-kunci-v1";
       function isPaketSekaliKerja(e){ return isPaketBarisanDeret(e) || isPaketKelas11(e); }
+      // Paket yang dikunci satu kali pengerjaan BERDASARKAN NAMA (cek ke Spreadsheet):
+      // PAT Kelas 11 & 12, Statistika, dan Trigonometri. Latihan Kisi-Kisi dan
+      // UJI COBA sengaja TIDAK dikunci — itu paket latihan, siswa boleh mengulang.
+      function isPaketTerkunciNama(e){ return isPaketSekaliKerja(e) || isPaketStatistika(e) || isPaketTrigonometriXI(e); }
       // Kunci dibedakan per paket: menyelesaikan PAT kelas 12 tidak mengunci PAT kelas 11, dan sebaliknya.
       function paketKunciKey(e){
         if(isPaketBarisanDeret(e)) return ID_PAKET_BARISAN_DERET;
@@ -1930,7 +1934,7 @@
         tampil("scr-tolak");
       }
 
-      function mulaiUjian(pratinjau, examTarget){
+      async function mulaiUjian(pratinjau, examTarget){
         var ex = (pratinjau && examTarget) ? examTarget : examDipakai();
         var err = $("login-err"); err.hidden = true;
         // Pengaman pilihan wajib: bila pemilih paket tampil (lebih dari satu paket) dan
@@ -1959,12 +1963,23 @@
           kelas = $("in-kelas").value.trim();
           if(!nama){ err.textContent = "Isi dulu nama lengkapmu."; err.hidden = false; $("in-nama").focus(); return; }
           if(!kelas){ err.textContent = "Isi dulu kelasmu."; err.hidden = false; $("in-kelas").focus(); return; }
-          // Penolakan mengulang: paket ujian sesungguhnya (PAT) hanya boleh dikerjakan satu kali
-          // per nama + kelas di perangkat/browser ini. Bila kunci sudah terpasang (hasil pertama
-          // terkonfirmasi tersimpan ke Spreadsheet), tolak di sini — sebelum soal ditampilkan.
-          if(isPaketSekaliKerja(ex)){
+          // Penolakan mengulang berdasarkan NAMA: paket ujian sesungguhnya hanya boleh
+          // dikerjakan satu kali per nama + kelas. Lapis pertama = kunci di perangkat/
+          // browser ini (langsung, tanpa jaringan). Lapis kedua = cek ke Spreadsheet
+          // (berlaku di HP mana pun — siswa yang sudah selesai tidak bisa masuk lagi
+          // dari HP orang lain). Bila cek server gagal (jaringan lambat/server sibuk),
+          // siswa tetap boleh mulai (fail-open) supaya satu gangguan tidak mengunci
+          // satu kelas penuh. Pratinjau guru tidak melewati cek ini.
+          if(isPaketTerkunciNama(ex)){
             var kunciAda = kunciPATUntuk(nama, kelas, paketKunciKey(ex));
             if(kunciAda){ tampilkanPenolakan(ex, kunciAda); return; }
+            var btnMulai = $("btn-mulai"); if(btnMulai) btnMulai.disabled = true;
+            err.textContent = "Memeriksa apakah kamu sudah mengerjakan ujian ini…";
+            err.hidden = false;
+            var kunciServer = await cekSudahMengerjakanServer(nama, kelas, ex);
+            if(btnMulai) btnMulai.disabled = false;
+            if(kunciServer){ tampilkanPenolakan(ex, kunciServer); return; }
+            err.hidden = true;
           }
         }
         sesi = {
@@ -2269,6 +2284,29 @@
          koneksi. Status satu arah (Fase 3/4) ditampilkan jujur sebagai
          "sudah dikirim, dalam perjalanan" — bukan "tersimpan". */
       var pemanasanTerakhir = 0;
+      /* Cek ke Spreadsheet apakah NAMA ini sudah mengerjakan paket ini — berlaku
+         di HP mana pun, bukan hanya perangkat ini. Mengembalikan {nama, kelas, waktu}
+         bila sudah pernah terkumpul, atau null bila belum / bila cek gagal.
+         Endpoint: GET <exec>?aksi=cek&nama=...&judul=... -> {ok, sudah, waktu}.
+         Script lama (tanpa doGet cek) menjawab pesan sehat tanpa field "sudah"
+         -> dianggap belum -> fail-open, jadi aman dipakai sebelum script diperbarui. */
+      function cekSudahMengerjakanServer(nama, kelas, ex){
+        return new Promise(function(resolve){
+          var selesai = false;
+          function done(v){ if(!selesai){ selesai = true; resolve(v); } }
+          var url = (ex.endpoint || SPREADSHEET_ENDPOINT) + "?aksi=cek&nama=" + encodeURIComponent(nama) + "&judul=" + encodeURIComponent(ex.judul || "");
+          var ctrl = null;
+          try{ if(window.AbortController) ctrl = new AbortController(); }catch(e){}
+          var timer = setTimeout(function(){ try{ if(ctrl) ctrl.abort(); }catch(e){} done(null); }, 15000);
+          var opt = { method: "GET", cache: "no-store" };
+          if(ctrl) opt.signal = ctrl.signal;
+          fetch(url, opt).then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(function(j){
+            clearTimeout(timer);
+            if(j && j.ok && j.sudah){ done({ nama: nama, kelas: kelas, waktu: j.waktu || "—" }); }
+            else done(null);
+          }).catch(function(){ clearTimeout(timer); done(null); });
+        });
+      }
       function pemanasanEndpoint(url){
         try{
           pemanasanTerakhir = Date.now();
@@ -2576,7 +2614,7 @@
           lastSubmission.sent = true;
           hapusHasilTertunda();
           // Hasil terkonfirmasi tersimpan ke Spreadsheet — BARU di titik ini kunci satu kali
-          // pengerjaan dipasang untuk paket PAT. Pengiriman yang gagal tidak memasang kunci,
+          // pengerjaan dipasang untuk paket yang terkunci nama. Pengiriman yang gagal tidak memasang kunci,
           // jadi siswa yang hasilnya belum masuk tidak ikut terkunci.
           if(lastSubmission.kunciPAT){
             pasangKunciPAT(lastSubmission.kunciPAT.nama, lastSubmission.kunciPAT.kelas, lastSubmission.kunciPAT.waktu, lastSubmission.kunciPAT.paketKey);
@@ -2838,7 +2876,7 @@
             payload: payloadSheet,
             endpoint: (ex.endpoint || SPREADSHEET_ENDPOINT),
             sent: false,
-            kunciPAT: isPaketSekaliKerja(ex)
+            kunciPAT: isPaketTerkunciNama(ex)
               ? { nama: sesi.nama, kelas: sesi.kelas, waktu: tgl + ", pukul " + jam + " WIB", paketKey: paketKunciKey(ex) }
               : null
           };
